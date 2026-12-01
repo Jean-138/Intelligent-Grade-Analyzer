@@ -2,6 +2,7 @@ import pandas as pd
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+from sklearn.model_selection import cross_val_score
 
 df = pd.read_csv("students.csv")
 
@@ -24,6 +25,16 @@ X_train, X_test, y_train, y_test = train_test_split(
 model = KNeighborsClassifier(n_neighbors=3)
 
 model.fit(X_train, y_train)
+
+cv_scores = cross_val_score(model, X_train, y_train, cv=5)
+
+print("Cross-validation scores:", cv_scores)
+
+train_prediction = model.predict(X_train)
+
+train_accuracy = accuracy_score(y_train, train_prediction)
+
+print("Training accuracy:", train_accuracy)
 
 prediction = model.predict(X_test)
 
